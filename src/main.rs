@@ -914,7 +914,7 @@ button{{appearance:auto;font:inherit;padding:5px 10px;border:1px solid color-mix
 <h2>Privacy &amp; legal</h2><div class="group"><div class="about"><strong>Schoolview Beta</strong> is an independent app, not approved or endorsed by any school or portal operator. Use at your own risk; verify important records in the portal.</div>
 <div class="about">Credentials are stored in macOS Keychain. Your sign-in details and requested records are sent directly to your configured HTTPS portal. Schoolview does not collect analytics. Update checks, when enabled, contact the configured feed and may disclose your network address and app/OS version.</div>
 <div class="about">Preferences are stored locally. No support or legal contact has been provided for this beta.</div>
-<div class="row"><span class="label">Version</span><span class="value">0.9.0 Beta · macOS</span></div></div>
+<div class="row"><span class="label">Version</span><span class="value">0.9.1 Beta · macOS</span></div></div>
 <footer>Changes are saved automatically.</footer></main><script>
 const settings=%SETTINGS%;const student=%STUDENT%;function send(x){{window.ipc.postMessage(x)}}
 document.getElementById('portal-url-label').textContent=settings.portal_url||'Not set';

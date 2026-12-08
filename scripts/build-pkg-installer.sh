@@ -9,14 +9,25 @@ fi
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 sh "$ROOT/scripts/build-macos-app.sh"
 
-APP="$ROOT/target/Schoolview.app"
-PKG="$ROOT/target/Schoolview-0.9.0.pkg"
+VERSION=0.9.1
+APP="$ROOT/target/Schoolview-$VERSION.app"
+PKG="$ROOT/target/Schoolview-$VERSION.pkg"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/schoolview-pkg.XXXXXX")"
+STAGE="$WORK/root"
+COMPONENTS="$WORK/components.plist"
+trap 'rm -rf "$WORK"' EXIT HUP INT TERM
+
+mkdir -p "$STAGE/Applications"
+ditto "$APP" "$STAGE/Applications/Schoolview.app"
+pkgbuild --analyze --root "$STAGE" "$COMPONENTS"
+/usr/libexec/PlistBuddy -c 'Set :0:BundleIsRelocatable false' "$COMPONENTS"
 
 pkgbuild \
-    --component "$APP" \
-    --install-location /Applications \
+    --root "$STAGE" \
+    --component-plist "$COMPONENTS" \
+    --install-location / \
     --identifier com.willcodes.schoolview.pkg \
-    --version 0.9.0 \
+    --version "$VERSION" \
     --ownership recommended \
     "$PKG"
 

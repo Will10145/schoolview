@@ -9,7 +9,7 @@ fi
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 cargo build --release --manifest-path "$ROOT/Cargo.toml"
 
-APP="$ROOT/target/Schoolview.app"
+APP="$ROOT/target/Schoolview-0.9.1.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks"
 cp "$ROOT/target/release/schoolview" "$APP/Contents/MacOS/schoolview"
